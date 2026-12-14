@@ -20,7 +20,7 @@ DateTime? parseAttendanceDateTimeCell(Data? cell) {
 // shape "05/04/2026 08:01:39 ص" (day/month/year, 12-hour clock, Arabic
 // AM/PM marker) rather than a native Excel date cell.
 final _arabicAmPmPattern = RegExp(
-  r'^(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})\s*([صم])$',
+  r'^(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([صم])$',
 );
 
 DateTime? _parseArabicAmPmText(String text) {
@@ -32,7 +32,7 @@ DateTime? _parseArabicAmPmText(String text) {
   final year = int.parse(m.group(3)!);
   var hour = int.parse(m.group(4)!);
   final minute = int.parse(m.group(5)!);
-  final second = int.parse(m.group(6)!);
+  final second = m.group(6) == null ? 0 : int.parse(m.group(6)!);
   final isPm = m.group(7)! == 'م';
 
   if (month < 1 || month > 12) return null;
